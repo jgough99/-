@@ -1581,6 +1581,7 @@ window.PJ = window.PJ || {};
       items = {[house()]: 1, rs: 6, rb: 2, ts: 4, tb: 2};
       for (let i = 0; i < 2; i++) { const t = pick(['tree-pine', 'tree-sakura']); items[t] = (items[t] || 0) + 1; }
       // every special piece once, one per win; after the whole set is collected, a random bonus each time
+      if (vil.wins === 1) items['building-station'] = (items['building-station'] || 0) + 1;  // a second train stop
       const BONUS = {platform: 1, fb: 2, rx: 2, rt: 2};
       const fresh = Object.keys(BONUS).find(k => !vil.got[k]);
       const complete = !fresh && HOUSE.every(n => vil.got['building-' + n]);
